@@ -318,22 +318,27 @@ try {
 4. Test combined filters
 
 ### Tasks
-- [ ] Create `app/components/filter-bar.tsx` (`'use client'`)
-  - [ ] Search input (debounce 300ms)
-  - [ ] Category select (All + 6 categories)
-  - [ ] Difficulty select (All + 3 levels)
-  - [ ] Time range select (All, <30, 30-60, >60)
-  - [ ] Favorites toggle
-  - [ ] **Clear filters button**
-- [ ] URL state management
-  - [ ] useRouter, useSearchParams
-  - [ ] Update URL: `router.push()` with `{ scroll: false }`
-  - [ ] Combine params correctly
-  - [ ] **Debounce all filter changes (not just search)**
+- [x] Create `app/components/filter-bar.tsx` (`'use client'`)
+  - [x] Search input (debounce 300ms)
+  - [x] Category select (All + 6 categories)
+  - [x] Difficulty select (All + 3 levels)
+  - [x] Time range select (All, <30, 30-60, >60)
+  - [x] Favorites toggle button
+  - [x] **Clear filters button**
+  - [x] Active filters display with badges
+- [x] URL state management
+  - [x] useRouter, useSearchParams
+  - [x] Update URL: `router.push()` with `{ scroll: false }`
+  - [x] Combine params correctly
+  - [x] **Debounce all filter changes (300ms)**
+- [x] Update `app/page.tsx`
+  - [x] Read searchParams from URL
+  - [x] Build FilterState from params
+  - [x] Pass filters to RecipeList
 
 ### Test (Phase 5)
 - [ ] Search: Type query → Filtered results
-- [ ] Search by ingredient name → Works
+- [ ] Search by ingredient name → Works (EXISTS subquery)
 - [ ] Category: Select → Filtered results
 - [ ] Difficulty: Select → Filtered results
 - [ ] Time range: Select → Filtered results
@@ -341,6 +346,7 @@ try {
 - [ ] Combined: Multiple filters together
 - [ ] URL sharing: Copy URL, paste in new tab → Same filters
 - [ ] Clear filters: Reset to show all
+- [ ] No TypeScript errors: ✅ Passed
 
 ---
 
@@ -427,7 +433,7 @@ app/
 │   ├── ingredient-list.tsx     [x]
 │   ├── instruction-list.tsx    [x]
 │   ├── header.tsx              [x] (+ 새 레시피 button)
-│   └── filter-bar.tsx          [ ] (debounce all)
+│   └── filter-bar.tsx          [x] (debounce all, URL state)
 ├── recipes/
 │   └── [id]/
 │       ├── page.tsx            [x] (dynamic route)
