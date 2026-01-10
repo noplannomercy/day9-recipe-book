@@ -13,23 +13,23 @@
 3. Verify with Drizzle Studio
 
 ### Tasks
-- [ ] Create `.env` with DATABASE_URL
+- [x] Create `.env` with DATABASE_URL
   ```
-  DATABASE_URL=postgresql://postgres:postgres@localhost:5432/recipe_book
+  DATABASE_URL=postgresql://budget:budget123@localhost:5432/recipe_book
   ```
-- [ ] Create `lib/db/schema.ts`
-  - [ ] `categoryEnum` (korean, western, chinese, japanese, dessert, other)
-  - [ ] `difficultyEnum` (easy, medium, hard)
-  - [ ] `recipes` table (12 columns)
-  - [ ] `ingredients` table (FK + CASCADE + order field)
-  - [ ] `instructions` table (FK + CASCADE + step field)
-  - [ ] Export inferred types
-- [ ] Create `drizzle.config.ts`
-- [ ] Create `lib/db/index.ts` (Drizzle client)
-  - [ ] Connection pooling 설정
-- [ ] Run: `npx drizzle-kit generate`
-- [ ] Run: `npx drizzle-kit push`
-- [ ] Create indexes (migration 또는 수동)
+- [x] Create `lib/db/schema.ts`
+  - [x] `categoryEnum` (korean, western, chinese, japanese, dessert, other)
+  - [x] `difficultyEnum` (easy, medium, hard)
+  - [x] `recipes` table (12 columns)
+  - [x] `ingredients` table (FK + CASCADE + order field)
+  - [x] `instructions` table (FK + CASCADE + step field)
+  - [x] Export inferred types
+- [x] Create `drizzle.config.ts`
+- [x] Create `lib/db/index.ts` (Drizzle client)
+  - [x] Connection pooling 설정
+- [x] Run: `npx drizzle-kit generate`
+- [x] Run: `npx drizzle-kit push`
+- [x] Create indexes (migration 또는 수동)
   ```sql
   CREATE INDEX idx_recipes_category ON recipes(category);
   CREATE INDEX idx_recipes_difficulty ON recipes(difficulty);
@@ -40,12 +40,12 @@
   ```
 
 ### Test (Phase 1)
-- [ ] Run: `npx drizzle-kit studio`
-- [ ] Verify: 3 tables exist
-- [ ] Verify: 2 enums exist
-- [ ] Verify: 6 indexes exist
-- [ ] Test CASCADE: Insert recipe → Insert ingredient → Delete recipe → Ingredient gone
-- [ ] Verify: No orphan records
+- [x] Run: `npx drizzle-kit studio`
+- [x] Verify: 3 tables exist
+- [x] Verify: 2 enums exist
+- [x] Verify: 6 indexes exist
+- [x] Test CASCADE: Insert recipe → Insert ingredient → Delete recipe → Ingredient gone
+- [x] Verify: No orphan records
 
 ---
 
@@ -379,13 +379,13 @@ try {
 ```
 lib/
 ├── db/
-│   ├── index.ts                [ ] (connection pooling)
-│   └── schema.ts               [ ] (3 tables + indexes)
+│   ├── index.ts                [x] (connection pooling)
+│   └── schema.ts               [x] (3 tables + indexes)
 ├── constants.ts                [ ]
 └── utils.ts                    [ ]
 
 types/
-└── recipe.ts                   [ ] (ActionResult 포함)
+└── recipe.ts                   [x] (ActionResult 포함)
 
 app/
 ├── actions/
@@ -401,8 +401,8 @@ app/
 │   └── filter-bar.tsx          [ ] (debounce all)
 └── page.tsx                    [ ] (Suspense)
 
-.env                            [ ]
-drizzle.config.ts               [ ]
+.env                            [x]
+drizzle.config.ts               [x]
 ```
 
 ---
