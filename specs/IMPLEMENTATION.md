@@ -58,18 +58,18 @@
 4. Verify data in Drizzle Studio
 
 ### Tasks
-- [ ] Create `types/recipe.ts`
-  - [ ] Category, Difficulty types
-  - [ ] RecipeInput type
-  - [ ] RecipeWithDetails type
-  - [ ] FilterState type
-  - [ ] RecipeStats type
-  - [ ] ActionResult type `{ success: boolean, error?: string, data?: T }`
-- [ ] Create `lib/constants.ts`
-  - [ ] CATEGORIES (label, icon)
-  - [ ] DIFFICULTIES (label, stars)
-  - [ ] TIME_RANGES
-- [ ] Create `app/actions/recipes.ts` (`'use server'`)
+- [x] Create `types/recipe.ts`
+  - [x] Category, Difficulty types
+  - [x] RecipeInput type
+  - [x] RecipeWithDetails type
+  - [x] FilterState type
+  - [x] RecipeStats type
+  - [x] ActionResult type `{ success: boolean, error?: string, data?: T }`
+- [x] Create `lib/constants.ts`
+  - [x] CATEGORIES (label, icon)
+  - [x] DIFFICULTIES (label, stars)
+  - [x] TIME_RANGES
+- [x] Create `app/actions/recipes.ts` (`'use server'`)
 
 #### createRecipe (Transaction)
 ```typescript
@@ -95,8 +95,8 @@ try {
 ```
 
 #### getRecipes (Filtered + Search)
-- [ ] Dynamic WHERE clauses
-- [ ] Ingredient search with subquery (EXISTS)
+- [x] Dynamic WHERE clauses
+- [x] Ingredient search with subquery (EXISTS)
   ```typescript
   if (search) {
     const ingredientMatch = exists(
@@ -113,14 +113,14 @@ try {
     ))
   }
   ```
-- [ ] ORDER BY created_at DESC
-- [ ] TODO: Pagination (limit/offset) for future
+- [x] ORDER BY created_at DESC
+- [x] TODO: Pagination (limit/offset) for future
 
 #### getRecipeById (Join)
-- [ ] Query recipe by id
-- [ ] Query ingredients ORDER BY order ASC
-- [ ] Query instructions ORDER BY step ASC
-- [ ] Return combined RecipeWithDetails
+- [x] Query recipe by id
+- [x] Query ingredients ORDER BY order ASC
+- [x] Query instructions ORDER BY step ASC
+- [x] Return combined RecipeWithDetails
 
 #### updateRecipe (Transaction)
 ```typescript
@@ -151,28 +151,28 @@ try {
 ```
 
 #### deleteRecipe
-- [ ] DELETE FROM recipes WHERE id (CASCADE handles rest)
-- [ ] revalidatePath('/')
-- [ ] Return ActionResult
+- [x] DELETE FROM recipes WHERE id (CASCADE handles rest)
+- [x] revalidatePath('/')
+- [x] Return ActionResult
 
 #### toggleFavorite
-- [ ] SELECT current isFavorite
-- [ ] UPDATE SET isFavorite = !current
-- [ ] revalidatePath('/')
+- [x] SELECT current isFavorite
+- [x] UPDATE SET isFavorite = !current
+- [x] revalidatePath('/')
 
-- [ ] Create `app/actions/stats.ts` (`'use server'`)
-  - [ ] `getRecipeStats` (COUNT, GROUP BY, AVG)
+- [x] Create `app/actions/stats.ts` (`'use server'`)
+  - [x] `getRecipeStats` (COUNT, GROUP BY, AVG)
 
 ### Test (Phase 2)
-- [ ] Test createRecipe: Insert recipe with 3 ingredients, 3 instructions
-- [ ] Verify Drizzle Studio: All data saved correctly
-- [ ] Test getRecipes: Verify filters work
-- [ ] Test getRecipes: Search by ingredient name works
-- [ ] Test updateRecipe: Old ingredients deleted, new inserted
-- [ ] Test updateRecipe: updatedAt 갱신 확인
-- [ ] Test deleteRecipe: CASCADE works, no orphan records
-- [ ] Test toggleFavorite: State toggles
-- [ ] Test error handling: Invalid data returns error
+- [x] Test createRecipe: Insert recipe with 3 ingredients, 3 instructions
+- [x] Verify Drizzle Studio: All data saved correctly
+- [x] Test getRecipes: Verify filters work
+- [x] Test getRecipes: Search by ingredient name works
+- [x] Test updateRecipe: Old ingredients deleted, new inserted
+- [x] Test updateRecipe: updatedAt 갱신 확인
+- [x] Test deleteRecipe: CASCADE works, no orphan records
+- [x] Test toggleFavorite: State toggles
+- [x] Test error handling: Invalid data returns error
 
 ---
 
@@ -381,7 +381,7 @@ lib/
 ├── db/
 │   ├── index.ts                [x] (connection pooling)
 │   └── schema.ts               [x] (3 tables + indexes)
-├── constants.ts                [ ]
+├── constants.ts                [x]
 └── utils.ts                    [ ]
 
 types/
@@ -389,8 +389,8 @@ types/
 
 app/
 ├── actions/
-│   ├── recipes.ts              [ ] (error handling 포함)
-│   └── stats.ts                [ ]
+│   ├── recipes.ts              [x] (error handling 포함)
+│   └── stats.ts                [x]
 ├── components/
 │   ├── recipe-form.tsx         [ ] (isSubmitting 포함)
 │   ├── recipe-list.tsx         [ ]
