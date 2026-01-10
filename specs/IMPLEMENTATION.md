@@ -249,40 +249,63 @@ try {
 4. Verify rendering
 
 ### Tasks
-- [ ] Create `app/components/recipe-list.tsx` (Server)
-  - [ ] Accept filters prop
-  - [ ] Call getRecipes(filters)
-  - [ ] Render grid (1/2/3 columns responsive)
-  - [ ] Empty state: "No recipes found"
-  - [ ] **Suspense boundary for loading**
-- [ ] Create `app/components/recipe-card.tsx` (`'use client'`)
-  - [ ] Display: image, title, category badge, difficulty, time
-  - [ ] Quick actions: favorite toggle, edit, delete
-  - [ ] **Delete confirmation dialog**
-  - [ ] **isDeleting state for 중복 클릭 방지**
-- [ ] Create `app/components/recipe-detail.tsx` (Server)
-  - [ ] Call getRecipeById
-  - [ ] Display all recipe info
-  - [ ] Include IngredientList, InstructionList
-  - [ ] Handle recipe not found (404)
-- [ ] Create `app/components/ingredient-list.tsx`
-  - [ ] Ordered list: "name amount unit"
-- [ ] Create `app/components/instruction-list.tsx`
-  - [ ] Numbered steps
-- [ ] Update `app/page.tsx`
-  - [ ] Header with "Add Recipe" button
-  - [ ] FilterBar + RecipeList
-  - [ ] Suspense wrapper
+- [x] Create `app/components/ingredient-list.tsx`
+  - [x] Ordered list: "name amount unit"
+  - [x] Empty state handling
+- [x] Create `app/components/instruction-list.tsx`
+  - [x] Numbered steps with circular badges
+  - [x] Empty state handling
+- [x] Create `app/components/recipe-card.tsx` (`'use client'`)
+  - [x] Display: image, title, category badge, difficulty, time
+  - [x] Quick actions: favorite toggle, edit, delete
+  - [x] **Delete confirmation dialog**
+  - [x] **isDeleting state for 중복 클릭 방지**
+  - [x] Image fallback with category icon
+  - [x] Link to detail page
+- [x] Create `app/components/recipe-list.tsx` (Server)
+  - [x] Accept filters prop
+  - [x] Call getRecipes(filters)
+  - [x] Render grid (1/2/3 columns responsive)
+  - [x] Delegates to RecipeListClient
+- [x] Create `app/components/recipe-list-client.tsx` (`'use client'`)
+  - [x] Manages edit state
+  - [x] Fetches full recipe on edit
+  - [x] Integrates RecipeForm
+  - [x] Empty state: "No recipes found"
+- [x] Create `app/components/recipe-detail.tsx` (Server)
+  - [x] Call getRecipeById
+  - [x] Display all recipe info
+  - [x] Include IngredientList, InstructionList
+  - [x] Recipe info cards (prepTime, cookTime, servings)
+  - [x] Handle recipe not found (404)
+  - [x] Show created/updated dates
+- [x] Create `app/recipes/[id]/page.tsx`
+  - [x] Dynamic route for recipe detail
+  - [x] Suspense wrapper with loading skeleton
+- [x] Create `app/recipes/[id]/not-found.tsx`
+  - [x] 404 page for missing recipes
+- [x] Create `app/components/header.tsx` (`'use client'`)
+  - [x] Recipe Book title
+  - [x] "Add Recipe" button
+  - [x] Integrates RecipeForm
+  - [x] Sticky header
+- [x] Update `app/page.tsx`
+  - [x] Header component
+  - [x] RecipeList component
+  - [x] Suspense wrapper with loading skeleton
 
 ### Test (Phase 4)
-- [ ] View recipe list with data
-- [ ] Click card → View detail
+- [ ] View recipe list at http://localhost:3000
+- [ ] Click card → View detail page
 - [ ] Verify ingredients in order
 - [ ] Verify instructions by step
-- [ ] Test empty state
-- [ ] Test responsive grid
-- [ ] Test delete confirmation
-- [ ] Test recipe not found
+- [ ] Test empty state (if no recipes)
+- [ ] Test responsive grid (320px, 768px, 1024px+)
+- [ ] Test favorite toggle
+- [ ] Test edit button (opens form with data)
+- [ ] Test delete confirmation dialog
+- [ ] Test recipe not found (invalid ID)
+- [ ] No TypeScript errors: ✅ Passed
 
 ---
 
@@ -386,7 +409,7 @@ lib/
 │   ├── index.ts                [x] (connection pooling)
 │   └── schema.ts               [x] (3 tables + indexes)
 ├── constants.ts                [x]
-└── utils.ts                    [ ]
+└── utils.ts                    [x] (shadcn/ui cn utility)
 
 types/
 └── recipe.ts                   [x] (ActionResult 포함)
@@ -397,15 +420,21 @@ app/
 │   └── stats.ts                [x]
 ├── components/
 │   ├── recipe-form.tsx         [x] (isSubmitting 포함)
-│   ├── recipe-list.tsx         [ ]
-│   ├── recipe-card.tsx         [ ] (delete confirmation)
-│   ├── recipe-detail.tsx       [ ]
-│   ├── ingredient-list.tsx     [ ]
-│   ├── instruction-list.tsx    [ ]
+│   ├── recipe-list.tsx         [x] (Server Component)
+│   ├── recipe-list-client.tsx  [x] (Client wrapper with edit)
+│   ├── recipe-card.tsx         [x] (delete confirmation)
+│   ├── recipe-detail.tsx       [x] (Server Component)
+│   ├── ingredient-list.tsx     [x]
+│   ├── instruction-list.tsx    [x]
+│   ├── header.tsx              [x] (+ 새 레시피 button)
 │   └── filter-bar.tsx          [ ] (debounce all)
+├── recipes/
+│   └── [id]/
+│       ├── page.tsx            [x] (dynamic route)
+│       └── not-found.tsx       [x] (404 page)
 ├── test-form/
 │   └── page.tsx                [x] (test page)
-└── page.tsx                    [ ] (Suspense)
+└── page.tsx                    [x] (Suspense)
 
 .env                            [x]
 drizzle.config.ts               [x]
